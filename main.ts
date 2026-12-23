@@ -1,14 +1,20 @@
-// Turbo Tumble GP — entry for make.fun's "Make the best kart racer game".
-// Node 22, standard library only.
+// Turbo Tumble GP — my entry for make.fun's "Make the best kart racer game".
 //
-// The game is this directory's game/ folder: one static page a desktop browser loads
-// offline (game/index.html, procedural canvas art, no library, no network request).
-// This program hands it in: it copies game/ and screenshots/ from beside this file to
-// /output and writes /output/dossier.json, the summary the judge reads, with the
-// vendored make.fun library in vendor/makefun-game.ts (kit copy, unmodified).
+// What I built: a pseudo-3D kart racer that lives in game/index.html, one static
+// page a desktop browser opens offline. Twelve racers (you plus 11 AI rivals with
+// names, skill ratings, item use and rubber-banding) on three seeded tracks —
+// Coral Bay Sunset, Neon Harbor Night, Alpine Frost — with item boxes, coins,
+// drift boosts, a live leaderboard and minimap, countdown start lights and a
+// podium finish. Everything is procedural canvas art plus WebAudio: no library,
+// no network request, no build step. Screenshot presets: ?shot=menu|race|finish.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// What this file does: it is the hand-in step. It copies game/ and screenshots/
+// from beside itself to /output and writes /output/dossier.json, the summary the
+// judge reads, using the vendored make.fun library in vendor/makefun-game.ts
+// (kit copy, unmodified). Node standard library only.
+//
+// To try it: open game/index.html in a browser, or run the dossier build locally
+// with MAKEFUN_OUTPUT_DIR standing in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
